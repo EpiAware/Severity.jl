@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Severity.jl logo">
+  <title>Severity.jl logo</title>
+  <desc>One stream of cases that splits by outcome: a wide one for those who recover, a narrow one for those who die, and a dashed one for those whose outcome is not known yet.</desc>
+  <polygon points="200,30 364.5,125 364.5,315 200,410 35.5,315 35.5,125" fill="none" stroke="#71809a" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+
+  <!-- Cases -->
+  <rect x="78" y="132" width="24" height="120" rx="7" fill="#8b5cf6"/>
+
+  <!-- Recover -->
+  <path d="M108,132 C199,132 199,100 290,100 L290,164 C199,164 199,196 108,196 Z" fill="#0ea5e9"/>
+
+  <!-- Die -->
+  <path d="M108,200 C199,200 199,196 290,196 L290,218 C199,218 199,222 108,222 Z" fill="#db2777"/>
+
+  <!-- Not known yet -->
+  <path d="M108,227 C199,227 199,250 290,250 L290,274 C199,274 199,251 108,251 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round" opacity="0.7"/>
+
+  <g>
+    <rect x="296" y="100" width="24" height="64" rx="7" fill="#0ea5e9"/>
+    <rect x="296" y="196" width="24" height="22" rx="7" fill="#db2777"/>
+  </g>
+
+  <text x="200" y="348" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#71809a" text-anchor="middle">Severity<tspan font-size="16" font-weight="400" fill="#8090a6">.jl</tspan></text>
+</svg>

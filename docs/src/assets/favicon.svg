@@ -1,0 +1,11 @@
+<!-- Severity.jl favicon: one stream of cases in violet that splits into a wide
+     one in sky and a narrow one in rose, drawn for 16 to 48 px.
+     Regenerate favicon.ico after editing:
+       for s in 16 32 48; do convert -background none -density 384 favicon.svg -resize ${s}x${s} $s.png; done
+       convert 16.png 32.png 48.png favicon.ico && rm 16.png 32.png 48.png -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Severity.jl favicon">
+  <title>Severity.jl favicon</title>
+  <rect x="2" y="7" width="5" height="18" rx="1.5" fill="#8b5cf6"/>
+  <path d="M8.5,7 C19.25,7 19.25,3 30,3 L30,14 C19.25,14 19.25,18 8.5,18 Z" fill="#0ea5e9"/>
+  <path d="M8.5,20 C19.25,20 19.25,22 30,22 L30,28 C19.25,28 19.25,25 8.5,25 Z" fill="#db2777"/>
+</svg>

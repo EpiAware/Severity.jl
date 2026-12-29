@@ -1,0 +1,12 @@
+[deps]
+EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
+Severity = "1db8ac3d-76cc-48d6-a33b-6fb359e5f0f8"
+
+[sources]
+EpiAwarePackageTools = {rev = "3997689fd3c72a1757cfa03c8ff10edfbc2a86bc", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
+Severity = {path = "../.."}
+
+[compat]
+EpiAwarePackageTools = "0.6"
+JET = "0.11, 0.12, 0.13"
