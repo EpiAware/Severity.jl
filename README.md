@@ -19,6 +19,85 @@ Estimate the share of cases that end in death, or another severe outcome, while 
 - Correcting for this takes the delay from a case to its outcome, which is itself uncertain early on.
 - An estimate of severity should start from sensible defaults, with every part open to change and nothing hidden.
 
+## Installation
+
+The example below also uses Distributions, and AlgebraOfGraphics and CairoMakie for the plot.
+With Julia 1.13 or later:
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/EpiAware/Severity.jl")
+Pkg.add(["Distributions", "AlgebraOfGraphics", "CairoMakie"])
+```
+
+With Julia 1.12, or to run the tutorial, clone the repository and use its docs environment, which has every package that they load:
+
+```sh
+git clone https://github.com/EpiAware/Severity.jl
+cd Severity.jl
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=docs
+```
+
+## Getting started
+
+Take the number of cases and deaths on each day of a growing outbreak, made up here so that one case in ten dies, about 12 days later.
+
+```julia
+using Severity, Distributions, Random
+
+rng = Xoshiro(1)
+to_death = Gamma(4.0, 3.0)
+cases = [round(Int, 5 * exp(0.08 * day)) for day in 1:50]
+deaths = zeros(Int, 50)
+for day in 1:50, _ in 1:rand(rng, Binomial(cases[day], 0.1))
+    died = day + floor(Int, rand(rng) + rand(rng, to_death))
+    died <= 50 && (deaths[died] += 1)
+end
+```
+
+`known_outcomes` sets the deaths against the cases that have had time to die, and gives a distribution for the share that do.
+
+```julia
+risk = known_outcomes(cases, deaths, to_death)
+```
+
+Do the same on each day of the outbreak, next to deaths divided by cases.
+
+```julia
+using AlgebraOfGraphics, CairoMakie
+
+on = 25:50
+risks = [known_outcomes(cases[1:t], deaths[1:t], to_death) for t in on]
+simple = [sum(deaths[1:t]) / sum(cases[1:t]) for t in on]
+low, high = quantile.(risks, 0.05), quantile.(risks, 0.95)
+band = data((; on, low, high)) * mapping(:on, :low, :high) *
+    visual(Band, color = (:steelblue, 0.5))
+line = data((; on, simple)) * mapping(:on, :simple) * visual(Lines)
+truth = mapping([0.1]) * visual(HLines, linestyle = :dash)
+draw(
+    band + line + truth;
+    axis = (xlabel = "Day of the outbreak", ylabel = "Share that die")
+)
+```
+
+The band is the 90% interval, which settles around the true share, the dashed line.
+Deaths divided by cases, the solid line, stays far below it, as most cases are recent.
+
+If your data have a row for each person, `outcome_records` turns the dates into records for a model that estimates the delay as well, as in the [tutorial](https://severity.epiaware.org/dev/tutorials/records).
+
+## Related packages
+
+- [ComposedDistributions.jl](https://composeddistributions.epiaware.org/dev/) scores the records, with `resolve` for cases that end in one of several outcomes.
+- [CensoredDistributions.jl](https://censoreddistributions.epiaware.org/stable/) allows for cases and outcomes known only to the day.
+- [cfr](https://epiverse-trace.github.io/cfr/) is the R package for this estimate from daily counts, by Pratik Gupte, Adam Kucharski, Tim Russell and others.
+- [cfrnow](https://github.com/epiforecasts/cfrnow) is an R package that fits the delay and the share that die together.
+
+## Where to learn more
+
+- [Nishiura and others (2009)](https://doi.org/10.1371/journal.pone.0006852) set out the correction for the delay to death.
+- [GitHub Repository](https://github.com/EpiAware/Severity.jl)
+
 <!-- standard-sections:start -->
 <!-- MANAGED by EpiAwarePackageTools.scaffold — do not edit between the
      markers. These standard sections are re-rendered on every update;

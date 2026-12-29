@@ -40,3 +40,22 @@ end
 #     [ADHelpers] begin
 #     test_working_backend("ForwardDiff"; category = :latent)
 # end
+
+@testitem "A compiled tape follows the model to new parameters" tags = [
+    :ad, :reversediff_compiled,
+] begin
+    using ADFixtures: scenarios
+    using DifferentiationInterface: unwrap
+    using ForwardDiff: ForwardDiff
+    using ReverseDiff: ReverseDiff
+
+    for s in scenarios()
+        fixed = map(unwrap, s.contexts)
+        target(θ) = s.f(θ, fixed...)
+        tape = ReverseDiff.compile(ReverseDiff.GradientTape(target, s.x))
+        for θ in (s.x, 0.8 .* s.x .+ 0.1, 1.1 .* s.x .- 0.2)
+            g = ReverseDiff.gradient!(similar(θ), tape, θ)
+            @test g ≈ ForwardDiff.gradient(target, θ) rtol = 1.0e-6
+        end
+    end
+end

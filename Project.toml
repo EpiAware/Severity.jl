@@ -5,10 +5,32 @@ license = "MIT"
 version = "0.1.0"
 
 [deps]
+CensoredDistributions = "b2eeebe4-5992-4301-9193-7ebc9f62c855"
+ComposableRecurrences = "4e7e49c6-d082-4112-9a58-49588f39a74b"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
+PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+
+[extras]
+ConvolvedDistributions = "f5b942c9-bc5b-4664-8486-7f531bb06742"
+EpiAwareADTools = "908e2895-a690-4874-a954-ca006cb9734d"
+
+[sources]
+CensoredDistributions = {rev = "3cd1b98028d89def103056714a21d01f64252950", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "34c1b7dc2538a474d05fa6884588f81fe829f3f1", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
+ConvolvedDistributions = {rev = "50dd8aceaec2e9a1fd80be0920699bbb970940a7", url = "https://github.com/EpiAware/ConvolvedDistributions.jl"}
+EpiAwareADTools = {rev = "47c66224f70e08388ffecfef80064b6e1c9517c5", url = "https://github.com/EpiAware/EpiAwareADTools.jl"}
 
 [compat]
+CensoredDistributions = "0.3"
+ComposableRecurrences = "0.3"
+ConvolvedDistributions = "0.5"
+Dates = "1"
+Distributions = "0.25"
 DocStringExtensions = "0.9.5"
+EpiAwareADTools = "0.2.5"
+PrecompileTools = "1"
 julia = "1.12"
 
 [workspace]

@@ -1,12 +1,18 @@
 [deps]
+CensoredDistributions = "b2eeebe4-5992-4301-9193-7ebc9f62c855"
+ComposableRecurrences = "4e7e49c6-d082-4112-9a58-49588f39a74b"
 EpiAwarePackageTools = "7aaea248-0d11-4a0d-a7dc-86da30abb951"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 Severity = "1db8ac3d-76cc-48d6-a33b-6fb359e5f0f8"
 
 [sources]
+CensoredDistributions = {rev = "3cd1b98028d89def103056714a21d01f64252950", url = "https://github.com/EpiAware/CensoredDistributions.jl"}
+ComposableRecurrences = {rev = "34c1b7dc2538a474d05fa6884588f81fe829f3f1", url = "https://github.com/EpiAware/ComposableRecurrences.jl"}
 EpiAwarePackageTools = {rev = "3997689fd3c72a1757cfa03c8ff10edfbc2a86bc", url = "https://github.com/EpiAware/EpiAwarePackageTools.jl"}
 Severity = {path = "../.."}
 
 [compat]
+CensoredDistributions = "0.3"
+ComposableRecurrences = "0.3"
 EpiAwarePackageTools = "0.6"
 JET = "0.11, 0.12, 0.13"
