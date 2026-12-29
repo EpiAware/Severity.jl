@@ -3,6 +3,9 @@
 # With a row for each person, the delay to death can be estimated along with the
 # share that die.
 # This tutorial does so for two age groups, while many cases have no outcome yet.
+#
+# This page also uses ComposedDistributions and Distributions, Optim, ForwardDiff
+# and ADTypes for the fit, and AlgebraOfGraphics and CairoMakie for the plot.
 
 using Severity, ComposedDistributions, Distributions, Dates, Random
 using Optim, ForwardDiff
