@@ -21,23 +21,12 @@ Estimate the share of cases that end in death, or another severe outcome, while 
 
 ## Installation
 
-The example below also uses Distributions, and AlgebraOfGraphics and CairoMakie for the plot.
-With Julia 1.13 or later:
-
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/EpiAware/Severity.jl")
-Pkg.add(["Distributions", "AlgebraOfGraphics", "CairoMakie"])
+Pkg.add("Severity")
 ```
 
-With Julia 1.12, or to run the tutorial, clone the repository and use its docs environment, which has every package that they load:
-
-```sh
-git clone https://github.com/EpiAware/Severity.jl
-cd Severity.jl
-julia --project=docs -e 'using Pkg; Pkg.instantiate()'
-julia --project=docs
-```
+The example below also uses Distributions, and AlgebraOfGraphics and CairoMakie for the plot.
 
 ## Getting started
 
